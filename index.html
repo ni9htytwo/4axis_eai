@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>具身智能 · 四条技术轴</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --bg: #0f0f13;
+  --bg2: #161620;
+  --bg3: #1e1e2a;
+  --surface: #232332;
+  --surface2: #2a2a3d;
+  --border: #2e2e42;
+  --border2: #3a3a52;
+
+  --txt: #e8e8f0;
+  --txt2: #a0a0b8;
+  --txt3: #68687a;
+
+  --purple: #a78bfa;
+  --purple-dim: #7c3aed22;
+  --purple-border: #7c3aed55;
+
+  --blue: #60a5fa;
+  --blue-dim: #2563eb22;
+  --blue-border: #2563eb55;
+
+  --teal: #34d399;
+  --teal-dim: #05966922;
+  --teal-border: #05966955;
+
+  --amber: #fbbf24;
+  --amber-dim: #d9770622;
+  --amber-border: #d9770655;
+
+  --gray: #9ca3af;
+  --gray-dim: #37415122;
+  --gray-border: #37415155;
+
+  --pink: #f472b6;
+  --pink-dim: #be185d22;
+  --pink-border: #be185d55;
+
+  --r: 8px;
+  --sans: 'Inter', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', 'SF Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--txt);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.6;
+}
+
+/* ── HEADER ── */
+.header {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 52px 24px 0;
+}
+
+.header-eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .12em;
+  color: var(--txt3);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.header h1 {
+  font-size: clamp(28px, 5vw, 42px);
+  font-weight: 700;
+  letter-spacing: -1.2px;
+  line-height: 1.15;
+  color: var(--txt);
+  margin-bottom: 14px;
+}
+
+.header h1 em {
+  font-style: normal;
+  background: linear-gradient(90deg, var(--purple), var(--blue));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.header-sub {
+  font-size: 15px;
+  color: var(--txt2);
+  max-width: 54ch;
+  line-height: 1.7;
+}
+
+/* ── NAV PILLS ── */
+.nav-wrap {
+  max-width: 900px;
+  margin: 32px auto 0;
+  padding: 0 24px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid var(--border2);
+  background: var(--bg2);
+  color: var(--txt2);
+  transition: all .2s;
+  text-decoration: none;
+}
+
+.nav-pill:hover { border-color: var(--border2); background: var(--surface); color: var(--txt); }
+.nav-pill.active { color: #fff; }
+
+.nav-pill[data-axis="1"] { border-color: var(--purple-border); }
+.nav-pill[data-axis="1"]:hover,
+.nav-pill[data-axis="1"].active { background: var(--purple-dim); color: var(--purple); }
+
+.nav-pill[data-axis="2"] { border-color: var(--gray-border); }
+.nav-pill[data-axis="2"]:hover,
+.nav-pill[data-axis="2"].active { background: var(--gray-dim); color: var(--gray); }
+
+.nav-pill[data-axis="3"] { border-color: var(--teal-border); }
+.nav-pill[data-axis="3"]:hover,
+.nav-pill[data-axis="3"].active { background: var(--teal-dim); color: var(--teal); }
+
+.nav-pill[data-axis="4"] { border-color: var(--amber-border); }
+.nav-pill[data-axis="4"]:hover,
+.nav-pill[data-axis="4"].active { background: var(--amber-dim); color: var(--amber); }
+
+.dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+
+/* ── MAIN ── */
+.main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+/* ── AXIS SECTION ── */
+.axis {
+  scroll-margin-top: 24px;
+}
+
+.axis-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.axis-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .1em;
+  color: var(--txt3);
+  padding-top: 4px;
+  flex-shrink: 0;
+  min-width: 32px;
+}
+
+.axis-title-block { flex: 1; }
+
+.axis-title {
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -.5px;
+  line-height: 1.25;
+  color: var(--txt);
+  margin-bottom: 6px;
+}
+
+.axis-question {
+  font-size: 13px;
+  color: var(--txt3);
+  font-style: italic;
+}
+
+/* ── SPECTRUM BAR ── */
+.spectrum-wrap {
+  margin-bottom: 20px;
+}
+
+.spectrum-label-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  gap: 8px;
+}
+
+.spectrum-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--txt3);
+  letter-spacing: .04em;
+}
+
+.spectrum-bar {
+  height: 6px;
+  border-radius: 9999px;
+  position: relative;
+  margin-bottom: 10px;
+}
+
+.spectrum-bar-purple { background: linear-gradient(90deg, var(--purple)55, var(--blue)55); }
+.spectrum-bar-gray   { background: linear-gradient(90deg, var(--gray)55, var(--blue)55); }
+.spectrum-bar-teal   { background: linear-gradient(90deg, var(--teal)55, var(--blue)55); }
+.spectrum-bar-amber  { background: linear-gradient(90deg, var(--amber)55, var(--purple)55); }
+
+/* ── OPTION CARDS GRID ── */
+.options-grid {
+  display: grid;
+  gap: 10px;
+}
+.options-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.options-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+.options-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+
+@media (max-width: 680px) {
+  .options-grid.cols-3,
+  .options-grid.cols-4,
+  .options-grid.cols-2 { grid-template-columns: 1fr; }
+}
+
+.option-card {
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 16px;
+  background: var(--bg2);
+  position: relative;
+  overflow: hidden;
+  transition: border-color .2s, background .2s;
+  cursor: default;
+}
+
+.option-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  border-radius: var(--r) var(--r) 0 0;
+}
+
+.option-card.purple::before { background: var(--purple); }
+.option-card.blue::before   { background: var(--blue); }
+.option-card.gray::before   { background: var(--gray); }
+.option-card.teal::before   { background: var(--teal); }
+.option-card.amber::before  { background: var(--amber); }
+.option-card.pink::before   { background: var(--pink); }
+
+.option-card:hover {
+  background: var(--bg3);
+  border-color: var(--border2);
+}
+
+.option-card.has-badge { padding-top: 14px; }
+
+.card-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 9999px;
+  margin-bottom: 11px;
+}
+
+.badge-purple { background: var(--purple-dim); color: var(--purple); border: 1px solid var(--purple-border); }
+.badge-blue   { background: var(--blue-dim);   color: var(--blue);   border: 1px solid var(--blue-border); }
+.badge-gray   { background: var(--gray-dim);   color: var(--gray);   border: 1px solid var(--gray-border); }
+.badge-teal   { background: var(--teal-dim);   color: var(--teal);   border: 1px solid var(--teal-border); }
+.badge-amber  { background: var(--amber-dim);  color: var(--amber);  border: 1px solid var(--amber-border); }
+.badge-pink   { background: var(--pink-dim);   color: var(--pink);   border: 1px solid var(--pink-border); }
+
+.card-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--txt);
+  margin-bottom: 8px;
+  letter-spacing: -.2px;
+  line-height: 1.3;
+}
+
+.card-body {
+  font-size: 13px;
+  color: var(--txt2);
+  line-height: 1.65;
+}
+
+.card-body strong {
+  color: var(--txt);
+  font-weight: 500;
+}
+
+.card-reps {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 11.5px;
+  color: var(--txt3);
+  line-height: 1.5;
+}
+
+.card-reps strong {
+  color: var(--txt3);
+  font-weight: 600;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+/* ── STATUS CHIPS ── */
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-family: var(--mono);
+  font-weight: 500;
+  letter-spacing: .05em;
+  padding: 2px 7px;
+  border-radius: 9999px;
+  margin-bottom: 8px;
+}
+
+.chip-now    { background: #16a34a22; color: #4ade80; border: 1px solid #16a34a44; }
+.chip-trend  { background: #2563eb22; color: #60a5fa; border: 1px solid #2563eb44; }
+.chip-warn   { background: #d9770622; color: #fbbf24; border: 1px solid #d9770644; }
+.chip-dot    { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+
+/* ── CONVERGENCE BOX ── */
+.convergence {
+  border: 1px solid var(--border2);
+  border-left: 3px solid;
+  border-radius: var(--r);
+  padding: 14px 16px;
+  background: var(--bg2);
+  font-size: 13px;
+  color: var(--txt2);
+  line-height: 1.7;
+  margin-top: 16px;
+}
+
+.convergence.purple { border-left-color: var(--purple); }
+.convergence.blue   { border-left-color: var(--blue); }
+.convergence.teal   { border-left-color: var(--teal); }
+.convergence.amber  { border-left-color: var(--amber); }
+
+.convergence strong { color: var(--txt); font-weight: 600; }
+
+.convergence-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--txt3);
+  margin-bottom: 6px;
+  display: block;
+}
+
+/* ── DIVIDER ── */
+.axis-divider {
+  height: 1px;
+  background: var(--border);
+  border: none;
+}
+
+/* ── VS CONNECTOR ── */
+.vs-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0;
+  color: var(--txt3);
+  font-size: 11px;
+  font-family: var(--mono);
+  letter-spacing: .1em;
+}
+
+.vs-line {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ── INSIGHT CALLOUT ── */
+.insight {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: var(--r);
+  padding: 14px 16px;
+  font-size: 13px;
+  color: var(--txt2);
+  line-height: 1.7;
+  margin-top: 16px;
+  display: flex;
+  gap: 10px;
+}
+
+.insight-icon {
+  font-size: 15px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.insight strong { color: var(--txt); }
+
+/* ── FOOTER NOTE ── */
+.footer-note {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 24px 48px;
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
+  font-size: 12px;
+  color: var(--txt3);
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* ── SCROLL PROGRESS ── */
+.progress-bar {
+  position: fixed;
+  top: 0; left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--purple), var(--blue));
+  width: 0%;
+  z-index: 100;
+  transition: width .1s;
+}
+
+/* ── ANIMATE IN ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.axis { opacity: 0; animation: fadeUp .4s ease forwards; }
+.axis:nth-child(1) { animation-delay: .05s; }
+.axis:nth-child(2) { animation-delay: .12s; }
+.axis:nth-child(3) { animation-delay: .19s; }
+.axis:nth-child(4) { animation-delay: .26s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .axis { opacity: 1; animation: none; }
+}
+
+/* ── TOOLTIP on hover ── */
+.option-card[data-tip] { position: relative; }
+
+/* ── HIGHLIGHT ROW (axis summary) ── */
+.axis-summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  padding: 10px 14px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+}
+
+.summary-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--txt2);
+}
+
+.summary-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.summary-sep { color: var(--border2); font-size: 16px; line-height: 1; }
+
+/* ── GRID LAYOUT SPECIALS ── */
+.options-grid.featured > .option-card:first-child {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 681px) {
+  .options-grid.featured.cols-3 > .option-card:first-child {
+    grid-column: auto;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progress"></div>
+
+<!-- ── HEADER ── -->
+<header class="header">
+  <p class="header-eyebrow">具身智能知识地图 · 技术轴专题</p>
+  <h1>四条<em>技术选择轴</em></h1>
+  <p class="header-sub">技术路线不是一道单选题，而是在<strong style="color:var(--txt)">四条彼此独立的轴</strong>上各做一次选择的组合。看懂一家公司，要看它在这四条轴上各落在哪、在哪一条上有真正的原创。</p>
+</header>
+
+<!-- ── NAV PILLS ── -->
+<nav class="nav-wrap">
+  <a class="nav-pill" href="#axis1" data-axis="1">
+    <span class="dot" style="background:var(--purple)"></span>轴一 · 大脑架构
+  </a>
+  <a class="nav-pill" href="#axis2" data-axis="2">
+    <span class="dot" style="background:var(--gray)"></span>轴二 · 学习范式
+  </a>
+  <a class="nav-pill" href="#axis3" data-axis="3">
+    <span class="dot" style="background:var(--teal)"></span>轴三 · 数据来源
+  </a>
+  <a class="nav-pill" href="#axis4" data-axis="4">
+    <span class="dot" style="background:var(--amber)"></span>轴四 · 本体形态
+  </a>
+</nav>
+
+<!-- ── MAIN CONTENT ── -->
+<main class="main">
+
+  <!-- ══════════════════════════════════════
+       AXIS 1 · 大脑架构
+  ═══════════════════════════════════════ -->
+  <section class="axis" id="axis1">
+    <div class="axis-header">
+      <span class="axis-num">AXIS 01</span>
+      <div class="axis-title-block">
+        <h2 class="axis-title">大脑架构：怎么让机器人"想"</h2>
+        <p class="axis-question">核心问题：从看到场景，到做出动作，中间要经过几层？</p>
+      </div>
+    </div>
+
+    <!-- Spectrum -->
+    <div class="spectrum-wrap">
+      <div class="spectrum-label-row">
+        <span class="spectrum-label">端到端 · 一体化</span>
+        <span class="spectrum-label">分层 · 分工明确</span>
+        <span class="spectrum-label">世界模型 · 先预演</span>
+      </div>
+      <div class="spectrum-bar spectrum-bar-purple"></div>
+    </div>
+
+    <!-- Cards -->
+    <div class="options-grid cols-3">
+
+      <!-- Card A -->
+      <div class="option-card purple has-badge">
+        <div class="card-badge badge-purple">
+          <span class="chip-dot"></span>当前主流
+        </div>
+        <p class="card-title">端到端 VLA</p>
+        <p class="card-body">
+          视觉 + 语言 → 动作，<strong>一个大模型搞定</strong>。没有"规划层→执行层"的接口瓶颈，隐式共享注意力处理所有信息。
+        </p>
+        <div style="margin-top:10px;">
+          <div class="status-chip chip-now"><span class="chip-dot"></span>有产品级结果</div>
+        </div>
+        <p class="card-body" style="margin-top:6px;">
+          <strong>短板：</strong>长程推理弱、遇到复杂任务容易出错、黑盒难调试。
+        </p>
+        <div class="card-reps"><strong>代表</strong><br>自变量 WALL-A（大小脑统一端到端）</div>
+      </div>
+
+      <!-- Card B -->
+      <div class="option-card gray has-badge">
+        <div class="card-badge badge-gray">
+          <span class="chip-dot"></span>工程主流选择
+        </div>
+        <p class="card-title">分层 / 双系统</p>
+        <p class="card-body">
+          <strong>慢系统（System 2）</strong>负责理解、规划、拆解长程任务；<strong>快系统（System 1）</strong>负责毫秒级实时控制。
+        </p>
+        <div style="margin-top:10px;">
+          <div class="status-chip chip-now"><span class="chip-dot"></span>可控可调试</div>
+        </div>
+        <p class="card-body" style="margin-top:6px;">
+          <strong>短板：</strong>两层之间的"接口"本身可能成为新瓶颈。
+        </p>
+        <div class="card-reps"><strong>代表</strong><br>智平方 GOVLA（慢系统规划 + 快系统 ~117Hz 控制）、星动纪元 HiRT</div>
+      </div>
+
+      <!-- Card C -->
+      <div class="option-card blue has-badge">
+        <div class="card-badge badge-blue">
+          <span class="chip-dot"></span>2026 强势回归
+        </div>
+        <p class="card-title">世界模型</p>
+        <p class="card-body">
+          做动作前先"在脑子里预演"——预测"执行这个动作后，世界会变成什么样"。
+        </p>
+        <div style="margin-top:10px;">
+          <div class="status-chip chip-trend"><span class="chip-dot"></span>新范式崛起</div>
+        </div>
+        <p class="card-body" style="margin-top:6px;">
+          <strong>优势：</strong>可"在想象中"做练习，绕开真机试错的高代价。
+        </p>
+        <div class="card-reps"><strong>代表</strong><br>DeepMind Genie、Meta V-JEPA-2、1X World Model</div>
+      </div>
+
+    </div>
+
+    <!-- Convergence -->
+    <div class="convergence purple">
+      <span class="convergence-label">🔭 当前收敛方向</span>
+      <strong>VLA 做底层执行引擎，世界模型做上层想象与规划引擎。</strong>分歧只剩"世界模型该显式独立还是隐式嵌入"。中国主流是<strong>融合派</strong>——银河通用 LDA-1B 在统一框架里同时做策略学习 + 物理预测（1B 规模首次统一两者，已开源）；星动纪元 PAD 从互联网视频学物理规律。
+    </div>
+
+    <div class="insight">
+      <span class="insight-icon">💡</span>
+      <span>评估一家公司时，<strong>不要只问"端到端还是分层"</strong>——这个问题 2024 年才是焦点。2026 年更关键的问题是：它有没有在路线里嵌入世界模型？用 VLA 只做执行，还是已经有了"在想象中做 RL"的能力？</span>
+    </div>
+  </section>
+
+  <hr class="axis-divider">
+
+  <!-- ══════════════════════════════════════
+       AXIS 2 · 学习范式
+  ═══════════════════════════════════════ -->
+  <section class="axis" id="axis2">
+    <div class="axis-header">
+      <span class="axis-num">AXIS 02</span>
+      <div class="axis-title-block">
+        <h2 class="axis-title">学习范式：机器人怎么"学会"技能</h2>
+        <p class="axis-question">核心问题：靠看人示范、靠自己试错，还是两者结合？</p>
+      </div>
+    </div>
+
+    <!-- Spectrum -->
+    <div class="spectrum-wrap">
+      <div class="spectrum-label-row">
+        <span class="spectrum-label">模仿学习 · 跟着人学</span>
+        <span class="spectrum-label">强化学习 · 自己试错</span>
+        <span class="spectrum-label">预训练+RL · 融合路径</span>
+      </div>
+      <div class="spectrum-bar spectrum-bar-gray"></div>
+    </div>
+
+    <div class="options-grid cols-3">
+
+      <!-- Card A -->
+      <div class="option-card gray has-badge">
+        <div class="card-badge badge-gray">
+          <span class="chip-dot"></span>唯一有产品级结果
+        </div>
+        <p class="card-title">模仿学习（IL）</p>
+        <p class="card-body">
+          看人类示范（遥操作录像、视频）直接复制动作。<strong>π0 能叠衣服</strong>就是靠这条路。
+        </p>
+        <div style="margin-top:8px; display:flex; gap:6px; flex-wrap:wrap;">
+          <div class="status-chip chip-now"><span class="chip-dot"></span>可落地</div>
+          <div class="status-chip chip-warn"><span class="chip-dot"></span>泛化弱</div>
+        </div>
+        <p class="card-body" style="margin-top:8px;">
+          主流实现：<strong>扩散策略（Diffusion Policy）</strong>、<strong>动作分块（ACT）</strong>。
+          <br><br>
+          <strong>根本短板：</strong>只会"见过的"，长尾场景穷举不完。
+        </p>
+      </div>
+
+      <!-- Card B -->
+      <div class="option-card gray has-badge">
+        <div class="card-badge badge-gray">
+          <span class="chip-dot"></span>泛化潜力大
+        </div>
+        <p class="card-title">强化学习（RL）</p>
+        <p class="card-body">
+          在环境里自己<strong>反复试错 → 得到奖励 → 改进策略</strong>。不需要人演示，泛化能力强。
+        </p>
+        <div style="margin-top:8px; display:flex; gap:6px; flex-wrap:wrap;">
+          <div class="status-chip chip-warn"><span class="chip-dot"></span>真机试错贵</div>
+          <div class="status-chip chip-warn"><span class="chip-dot"></span>仿真有差距</div>
+        </div>
+        <p class="card-body" style="margin-top:8px;">
+          在真实机器人上试错：<strong>成本高 + 有危险</strong>。在仿真里试错：有 sim-to-real 差距。
+        </p>
+      </div>
+
+      <!-- Card C -->
+      <div class="option-card blue has-badge">
+        <div class="card-badge badge-blue">
+          <span class="chip-dot"></span>正成为共识路径
+        </div>
+        <p class="card-title">预训练 + RL 微调</p>
+        <p class="card-body">
+          先用大量示范数据<strong>预训练基础模型</strong>，再用 RL 在真实/仿真环境里<strong>自我改进</strong>。
+        </p>
+        <div style="margin-top:8px;">
+          <div class="status-chip chip-trend"><span class="chip-dot"></span>两者结合</div>
+        </div>
+        <p class="card-body" style="margin-top:8px;">
+          配合世界模型即<strong>"在想象中做 RL"</strong>——在模型构建的虚拟世界里练习，绕开真机 demo 的代价。
+        </p>
+      </div>
+    </div>
+
+    <!-- Sub-concepts -->
+    <div style="margin-top: 16px;">
+      <p style="font-size:12px; color:var(--txt3); font-family:var(--mono); letter-spacing:.08em; text-transform:uppercase; margin-bottom:10px;">关键子概念</p>
+      <div class="options-grid cols-2">
+        <div class="option-card gray">
+          <p class="card-title" style="font-size:13px;">扩散策略（Diffusion Policy）</p>
+          <p class="card-body">用扩散模型生成一整段动作序列，而非一步一步预测。当前模仿学习的主流实现之一，能处理多模态动作（同一场景有多种合理做法）。</p>
+        </div>
+        <div class="option-card gray">
+          <p class="card-title" style="font-size:13px;">动作分块（Action Chunking / ACT）</p>
+          <p class="card-body">一次预测一段动作（而非单步），缓解误差累积问题。ALOHA 双臂机器人的配套算法，让遥操作数据更高效利用。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="insight">
+      <span class="insight-icon">💡</span>
+      <span>判断一家公司的能力天花板，<strong>看它在学习范式上走到哪</strong>：纯"模仿学习堆数据"的公司，泛化天花板明显；已经走到"VLA + RL + 世界模型"组合的，能力空间要大得多——但工程难度也大得多，要问它真机上的证明。</span>
+    </div>
+  </section>
+
+  <hr class="axis-divider">
+
+  <!-- ══════════════════════════════════════
+       AXIS 3 · 数据来源
+  ═══════════════════════════════════════ -->
+  <section class="axis" id="axis3">
+    <div class="axis-header">
+      <span class="axis-num">AXIS 03</span>
+      <div class="axis-title-block">
+        <h2 class="axis-title">数据来源：用什么"喂"给模型学</h2>
+        <p class="axis-question">核心问题：数据的质量、规模、和真实机器人的对齐度，三者怎么平衡？</p>
+      </div>
+    </div>
+
+    <!-- Spectrum -->
+    <div class="spectrum-wrap">
+      <div class="spectrum-label-row">
+        <span class="spectrum-label">最真实 · 最难规模化</span>
+        <span class="spectrum-label">—</span>
+        <span class="spectrum-label">最易规模化 · 有差距</span>
+      </div>
+      <div class="spectrum-bar spectrum-bar-teal"></div>
+    </div>
+
+    <div class="options-grid cols-2">
+
+      <!-- Card A -->
+      <div class="option-card teal has-badge">
+        <div class="card-badge badge-teal">
+          <span class="chip-dot"></span>对齐最好
+        </div>
+        <p class="card-title">真实遥操作</p>
+        <p class="card-body">
+          人远程操控机器人采集——数据和真实本体<strong>直接对齐</strong>，Embodied Gap 最小。
+        </p>
+        <div style="margin-top:8px;">
+          <div class="status-chip chip-warn"><span class="chip-dot"></span>规模化极难</div>
+        </div>
+        <p class="card-body" style="margin-top:8px;">
+          需要专业操作员、换本体要重采、成本高昂。是当前唯一有产品级结果的路线的主要数据源，但也是护城河最难复制的地方。
+        </p>
+        <div class="card-reps"><strong>注意</strong><br>演示视频里"未披露的遥操作"是行业常见坑——看到好演示，先问是不是真自主。</div>
+      </div>
+
+      <!-- Card B -->
+      <div class="option-card teal has-badge">
+        <div class="card-badge badge-teal">
+          <span class="chip-dot"></span>可规模化 · 跨本体
+        </div>
+        <p class="card-title">第一人称人类视频（Ego）</p>
+        <p class="card-body">
+          人佩戴头显，以<strong>第一视角</strong>采集人类操作录像。可规模化、可跨机器人形态。
+        </p>
+        <div style="margin-top:8px;">
+          <div class="status-chip chip-trend"><span class="chip-dot"></span>2025 主要趋势</div>
+        </div>
+        <p class="card-body" style="margin-top:8px;">
+          挑战：从人手到机器人控制需要复杂转化，手部姿态标注难。
+        </p>
+        <div class="card-reps"><strong>代表</strong><br>特斯拉（2025年从遥操转向Ego）、苹果 EgoDex（Vision Pro，829小时，含3D手势）</div>
+      </div>
+
+      <!-- Card C -->
+      <div class="option-card teal has-badge">
+        <div class="card-badge badge-teal">
+          <span class="chip-dot"></span>无限扩展 · 有差距
+        </div>
+        <p class="card-title">仿真合成数据</p>
+        <p class="card-body">
+          物理引擎生成，<strong>可无限扩展</strong>、成本低、标注精准——但从仿真到真机有"Sim-to-Real Gap"。
+        </p>
+        <div style="margin-top:8px;">
+          <div class="status-chip chip-warn"><span class="chip-dot"></span>Sim-to-Real 差距</div>
+        </div>
+        <p class="card-body" style="margin-top:8px;">
+          差距来源：真实物理的摩擦、光照、材质细节，仿真很难完全复现。
+        </p>
+        <div class="card-reps"><strong>代表</strong><br>光轮智能（合成数据）、英伟达 Isaac Sim / Cosmos</div>
+      </div>
+
+      <!-- Card D -->
+      <div class="option-card blue has-badge">
+        <div class="card-badge badge-blue">
+          <span class="chip-dot"></span>世界模型派新复利
+        </div>
+        <p class="card-title">互联网视频 → Latent Action</p>
+        <p class="card-body">
+          从海量网络视频里<strong>学出隐式动作表征</strong>（latent action），是世界模型派绕开数据稀缺的核心路径。
+        </p>
+        <div style="margin-top:8px;">
+          <div class="status-chip chip-trend"><span class="chip-dot"></span>前沿探索</div>
+        </div>
+        <p class="card-body" style="margin-top:8px;">
+          关键突破：无需动作标注，从看人的视频就能学到"做了什么"的表征。
+        </p>
+        <div class="card-reps"><strong>核心概念</strong><br>Latent Action = 从无标注视频里学出的隐式动作表征</div>
+      </div>
+
+    </div>
+
+    <div class="convergence teal">
+      <span class="convergence-label">🔭 当前收敛方向</span>
+      这四条数据路线<strong>不互斥</strong>，行业正向<strong>"仿真预训练 + 真实数据微调 + 视频先验"</strong>收敛。上一代技术地图常把"数据路线"等同于这条轴的某一项——实际上它只是四条技术轴里的一条，而这条轴内部本身还有四种组合。
+    </div>
+
+    <div class="insight">
+      <span class="insight-icon">💡</span>
+      <span>尽调时，不要只问"你们用什么数据"——要追问：<strong>数据在哪个场景采的？谁拥有？有多少？是否形成了采集→训练→部署→再采集的飞轮？</strong>答不出具体数字，往往说明没有真壁垒。</span>
+    </div>
+  </section>
+
+  <hr class="axis-divider">
+
+  <!-- ══════════════════════════════════════
+       AXIS 4 · 本体形态
+  ═══════════════════════════════════════ -->
+  <section class="axis" id="axis4">
+    <div class="axis-header">
+      <span class="axis-num">AXIS 04</span>
+      <div class="axis-title-block">
+        <h2 class="axis-title">本体形态：机器人长什么样</h2>
+        <p class="axis-question">核心问题：用通用人形，还是为场景定制形态？</p>
+      </div>
+    </div>
+
+    <!-- Spectrum -->
+    <div class="spectrum-wrap">
+      <div class="spectrum-label-row">
+        <span class="spectrum-label">通用 · 成本高</span>
+        <span class="spectrum-label">—</span>
+        <span class="spectrum-label">垂直 · ROI 好算</span>
+      </div>
+      <div class="spectrum-bar spectrum-bar-amber"></div>
+    </div>
+
+    <div class="options-grid cols-2">
+
+      <!-- Card A: 人形 -->
+      <div class="option-card amber has-badge">
+        <div class="card-badge badge-amber">
+          <span class="chip-dot"></span>资本最性感
+        </div>
+        <p class="card-title">人形机器人</p>
+        <p class="card-body">
+          <strong>核心逻辑：</strong>世界是为人类形体设计的，一套本体可以"通吃"所有场景，数据可以跨场景复用。
+        </p>
+        <div style="margin-top:8px; display:flex; gap:6px; flex-wrap:wrap;">
+          <div class="status-chip chip-warn"><span class="chip-dot"></span>成本高</div>
+          <div class="status-chip chip-warn"><span class="chip-dot"></span>可靠性难</div>
+        </div>
+        <p class="card-body" style="margin-top:8px;">
+          短期挑战大，但长期通用性诱人。特斯拉 Optimus、Figure 都押注于此。
+        </p>
+        <div class="card-reps"><strong>代表</strong><br>特斯拉 Optimus、Figure、优必选 Walker S2、智元、众擎</div>
+      </div>
+
+      <!-- Card B: 四足 -->
+      <div class="option-card amber has-badge">
+        <div class="card-badge badge-amber">
+          <span class="chip-dot"></span>特种场景成熟
+        </div>
+        <p class="card-title">四足机器人</p>
+        <p class="card-body">
+          在<strong>巡检、安防、特种</strong>场景已经成熟，稳定性好、越野能力强。
+        </p>
+        <div style="margin-top:8px;">
+          <div class="status-chip chip-now"><span class="chip-dot"></span>商业化成熟</div>
+        </div>
+        <p class="card-body" style="margin-top:8px;">
+          宇树科技从四足起家，已建立规模化出货能力（2025年下线 6500+ 台）。
+        </p>
+        <div class="card-reps"><strong>代表</strong><br>宇树科技（IPO受理，发行市值约420亿）</div>
+      </div>
+
+      <!-- Card C: 轮式/复合 -->
+      <div class="option-card amber has-badge">
+        <div class="card-badge badge-amber">
+          <span class="chip-dot"></span>工业落地最务实
+        </div>
+        <p class="card-title">轮式 / 复合形态</p>
+        <p class="card-body">
+          工业柔性制造里，<strong>比双足更务实</strong>——移动稳定、载荷大、成本低。
+        </p>
+        <div style="margin-top:8px;">
+          <div class="status-chip chip-now"><span class="chip-dot"></span>已有大单</div>
+        </div>
+        <p class="card-body" style="margin-top:8px;">
+          智元远征 A2-W（轮式）拿下国内首个工业规模签单，证明"形态够用就是好形态"。
+        </p>
+        <div class="card-reps"><strong>代表</strong><br>智元远征 A2-W（2025年出货5100+）</div>
+      </div>
+
+      <!-- Card D: 机械臂 -->
+      <div class="option-card amber has-badge">
+        <div class="card-badge badge-amber">
+          <span class="chip-dot"></span>ROI 最好算
+        </div>
+        <p class="card-title">工业机械臂</p>
+        <p class="card-body">
+          已有<strong>成熟工业市场</strong>，可直接嵌入现有生产线，采购方最会算账。
+        </p>
+        <div style="margin-top:8px;">
+          <div class="status-chip chip-now"><span class="chip-dot"></span>市场成熟</div>
+        </div>
+        <p class="card-body" style="margin-top:8px;">
+          进入门槛：需要精度、可靠性、力控能力——智平方 GOVLA 的 34 自由度全身方案也属此延伸。
+        </p>
+        <div class="card-reps"><strong>关键词</strong><br>力控（按接触力控制）、自由度（DoF）、contact-rich 任务</div>
+      </div>
+
+    </div>
+
+    <!-- Cross-embodiment special callout -->
+    <div class="convergence amber" style="margin-top:16px;">
+      <span class="convergence-label">⚠️ 核心痛点 · 跨本体（Cross-Embodiment）</span>
+      <strong>让一套数据 / 一个模型用于多种形态，是行业公认的最难问题之一。</strong>现实是：本体 A 采集的数据，往往无法直接用于本体 B 的训练。Open X-Embodiment 研究显示跨机器人数据存在正向迁移，暗示存在共享的"世界理解层"——但工程上离实用还很远。
+    </div>
+
+    <div style="margin-top:16px;">
+      <p style="font-size:12px; color:var(--txt3); font-family:var(--mono); letter-spacing:.08em; text-transform:uppercase; margin-bottom:10px;">核心零部件 · 中国结构性优势所在</p>
+      <div class="options-grid cols-3">
+        <div class="option-card amber">
+          <p class="card-title" style="font-size:13px;">灵巧手</p>
+          <p class="card-body">精细操作的核心。国产化后已下探到 <strong>2,999 元</strong>（慧灵 eHand-6），是降本的关键环节。</p>
+        </div>
+        <div class="option-card amber">
+          <p class="card-title" style="font-size:13px;">行星滚柱丝杠</p>
+          <p class="card-body">关节传动核心部件，已被国产厂商压到<strong>千元级</strong>，大幅拉低整机成本。</p>
+        </div>
+        <div class="option-card amber">
+          <p class="card-title" style="font-size:13px;">谐波减速器</p>
+          <p class="card-body">高精度减速传动，长期被日本垄断，中国绿的谐波已实现规模化国产替代。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="insight">
+      <span class="insight-icon">💡</span>
+      <span>本体形态选择对整合方的实际含义：<strong>不要押单一形态</strong>。用"第三方本体 + 第三方大脑 + 你最懂的场景"起步，保留更换上游的灵活性，把自己的壁垒做在"场景理解与交付能力"上——这是最难被上游摊薄的位置。</span>
+    </div>
+  </section>
+
+  <!-- ══ SUMMARY TABLE ══ -->
+  <section>
+    <hr class="axis-divider" style="margin-bottom:32px;">
+    <p style="font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--txt3); margin-bottom:20px;">四条轴 · 一眼扫描</p>
+
+    <div style="overflow-x:auto;">
+      <table style="width:100%; border-collapse:collapse; font-size:13px;">
+        <thead>
+          <tr style="border-bottom:1px solid var(--border2);">
+            <th style="text-align:left; padding:10px 14px; color:var(--txt3); font-weight:500; font-family:var(--mono); font-size:11px; letter-spacing:.06em; white-space:nowrap;">轴</th>
+            <th style="text-align:left; padding:10px 14px; color:var(--txt3); font-weight:500; font-family:var(--mono); font-size:11px; letter-spacing:.06em;">选项</th>
+            <th style="text-align:left; padding:10px 14px; color:var(--txt3); font-weight:500; font-family:var(--mono); font-size:11px; letter-spacing:.06em;">当前趋势</th>
+            <th style="text-align:left; padding:10px 14px; color:var(--txt3); font-weight:500; font-family:var(--mono); font-size:11px; letter-spacing:.06em;">尽调问题</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom:1px solid var(--border);">
+            <td style="padding:12px 14px; white-space:nowrap;">
+              <span style="display:inline-flex; align-items:center; gap:6px; color:var(--purple); font-weight:600;">
+                <span style="width:6px; height:6px; border-radius:50%; background:var(--purple); flex-shrink:0;"></span>大脑架构
+              </span>
+            </td>
+            <td style="padding:12px 14px; color:var(--txt2);">端到端 / 分层 / 世界模型</td>
+            <td style="padding:12px 14px; color:var(--txt2);">VLA + 世界模型融合</td>
+            <td style="padding:12px 14px; color:var(--txt2);">有没有嵌入世界模型？</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border);">
+            <td style="padding:12px 14px; white-space:nowrap;">
+              <span style="display:inline-flex; align-items:center; gap:6px; color:var(--gray); font-weight:600;">
+                <span style="width:6px; height:6px; border-radius:50%; background:var(--gray); flex-shrink:0;"></span>学习范式
+              </span>
+            </td>
+            <td style="padding:12px 14px; color:var(--txt2);">模仿学习 / RL / 预训练+RL</td>
+            <td style="padding:12px 14px; color:var(--txt2);">预训练+RL 微调</td>
+            <td style="padding:12px 14px; color:var(--txt2);">只堆示范数据，还是有RL？</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border);">
+            <td style="padding:12px 14px; white-space:nowrap;">
+              <span style="display:inline-flex; align-items:center; gap:6px; color:var(--teal); font-weight:600;">
+                <span style="width:6px; height:6px; border-radius:50%; background:var(--teal); flex-shrink:0;"></span>数据来源
+              </span>
+            </td>
+            <td style="padding:12px 14px; color:var(--txt2);">遥操 / Ego / 仿真 / 视频</td>
+            <td style="padding:12px 14px; color:var(--txt2);">多源融合 + 飞轮闭环</td>
+            <td style="padding:12px 14px; color:var(--txt2);">数据飞轮有没有形成？</td>
+          </tr>
+          <tr>
+            <td style="padding:12px 14px; white-space:nowrap;">
+              <span style="display:inline-flex; align-items:center; gap:6px; color:var(--amber); font-weight:600;">
+                <span style="width:6px; height:6px; border-radius:50%; background:var(--amber); flex-shrink:0;"></span>本体形态
+              </span>
+            </td>
+            <td style="padding:12px 14px; color:var(--txt2);">人形 / 四足 / 轮式 / 机械臂</td>
+            <td style="padding:12px 14px; color:var(--txt2);">跨本体是核心难题</td>
+            <td style="padding:12px 14px; color:var(--txt2);">形态选择和场景是否匹配？</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="insight" style="margin-top:20px;">
+      <span class="insight-icon">🎯</span>
+      <span><strong>评估任何一家公司，把这四条轴都问一遍</strong>，找到它在哪一条上有顶会级的原创或可验证的工程优势——这才是真护城河，其余都是叙事。</span>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer-note">
+  <span>具身智能知识地图 · 技术轴专题</span>
+  <span>基于 2026 年行业信息整理 · 仅供参考</span>
+</footer>
+
+<script>
+// Progress bar
+window.addEventListener('scroll', () => {
+  const el = document.getElementById('progress');
+  const h = document.documentElement;
+  const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+  el.style.width = pct + '%';
+});
+
+// Active nav pill on scroll
+const axes = ['axis1','axis2','axis3','axis4'];
+const pills = document.querySelectorAll('.nav-pill');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      pills.forEach(p => {
+        p.classList.toggle('active', p.getAttribute('href') === '#' + id);
+      });
+    }
+  });
+}, { rootMargin: '-30% 0px -60% 0px' });
+
+axes.forEach(id => {
+  const el = document.getElementById(id);
+  if (el) observer.observe(el);
+});
+</script>
+</body>
+</html>
